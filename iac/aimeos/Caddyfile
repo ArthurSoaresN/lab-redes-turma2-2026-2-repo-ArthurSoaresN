@@ -1,0 +1,17 @@
+{
+	default_sni {$AIMEOS_HOST}
+}
+
+{$AIMEOS_HOST} {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			profile shortlived
+		}
+	}
+
+	encode gzip zstd
+
+	reverse_proxy http://web:80 {
+		header_up X-Forwarded-Proto https
+	}
+}

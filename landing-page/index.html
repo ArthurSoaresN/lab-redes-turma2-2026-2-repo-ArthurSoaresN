@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartoAcervo — Portal de Acervo Digital e Solicitações Cartográficas</title>
+  <meta
+    name="description"
+    content="CartoAcervo: solução local chave na mão para organização de acervos digitais de mapas e gestão de solicitações de plotagem e cartografia tátil."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio" aria-label="CartoAcervo — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#0f2537" />
+            <path d="M8 22C11 16 14 18 17 13C19.5 9 22 10 24 8" stroke="#58c4a6" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="11" cy="11.5" r="2.2" fill="#e6b85c" />
+            <path d="M8 24.5H24" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">CartoAcervo</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#solucao">A Solução</a>
+        <a href="#implantacao">Implantação Local</a>
+        <a href="#equipamentos">Lista de Compras</a>
+        <a href="#demonstracao">Test Drive</a>
+        <a href="#treinamento">Treinamento</a>
+      </nav>
+
+      <a class="btn btn-sm btn-primary" href="#demonstracao">Testar Agora</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Instalação Local Chave na Mão · Por Arthur Soares Santana</span>
+          <h1>Seu acervo cartográfico digital e pedidos táteis em um único portal local.</h1>
+          <p class="lead">
+            O <strong>CartoAcervo</strong> organiza mapas de alta resolução, bases geográficas
+            e solicitações de impressão em grande formato, relevo 3D e Braille diretamente na
+            rede interna do seu laboratório — com velocidade máxima, privacidade total e sem
+            mensalidades externas.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demonstracao">Acessar Demonstração na Nuvem</a>
+            <a class="btn btn-outline" href="#equipamentos">Ver Lista de Equipamentos</a>
+          </div>
+          <ul class="hero-metrics" aria-label="Destaques da solução">
+            <li>
+              <strong>100% Local</strong>
+              <span>Acervo e pedidos sob guarda da instituição</span>
+            </li>
+            <li>
+              <strong>2 Fluxos Integrados</strong>
+              <span>Downloads digitais e produção física sob encomenda</span>
+            </li>
+            <li>
+              <strong>Sem Mensalidades</strong>
+              <span>Sem custo recorrente por usuário ou volume</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Prévia conceitual do portal CartoAcervo">
+          <div class="card-header-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="card-url">portal.cartoacervo.local</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Modos de uso do CartoAcervo">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="digital">
+              Acervo Digital
+            </button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="fisico">
+              Encomendas Físicas
+            </button>
+          </div>
+
+          <div class="tab-panel active" id="panel-digital" role="tabpanel">
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-digital">Download Imediato</span>
+                <h3>Carta Topográfica — Campus e Entorno</h3>
+                <p>Mapa em alta resolução pronto para impressão, aulas práticas e projetos de pesquisa.</p>
+              </div>
+              <span class="tag-status">Disponível</span>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-digital">Base Geográfica</span>
+                <h3>Hidrografia e Malha Viária Regional</h3>
+                <p>Camadas cartográficas organizadas para uso direto nos programas de mapas do laboratório.</p>
+              </div>
+              <span class="tag-status">Disponível</span>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-digital">Modelo 3D</span>
+                <h3>Relevo Tátil da Serra Regional</h3>
+                <p>Arquivo pronto para preparação de maquetes e peças didáticas em impressora 3D.</p>
+              </div>
+              <span class="tag-status">Disponível</span>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-fisico" role="tabpanel" hidden>
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-physical">Grande Formato</span>
+                <h3>Impressão de Mapa em Plotter (A0 / A1)</h3>
+                <p>Solicitação com escolha de escala, papel e retirada agendada no laboratório.</p>
+              </div>
+              <span class="tag-status status-progress">Em Produção</span>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-physical">Cartografia Tátil</span>
+                <h3>Mapa em Relevo — Impressora 3D</h3>
+                <p>Produção sob encomenda com alto contraste tátil para ensino inclusivo de Geografia.</p>
+              </div>
+              <span class="tag-status status-ready">Pronto p/ Retirada</span>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="badge badge-physical">Educação Inclusiva</span>
+                <h3>Mapa Escolar com Legenda em Braille</h3>
+                <p>Fluxo controlado por protocolo para atendimento a escolas parceiras e disciplinas.</p>
+              </div>
+              <span class="tag-status status-queued">Pedido Recebido</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="solucao">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">1. O que é e para que serve</span>
+          <h2>Organização completa para pesquisa, ensino e extensão cartográfica</h2>
+          <p>
+            Substitua o envio informal de mapas por pen drives, e-mails lotados e planilhas dispersas
+            por um ambiente único, confiável e acessível direto do navegador.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card">
+            <div class="icon-circle">01</div>
+            <h3>Autonomia e Privacidade</h3>
+            <p>
+              Todo o acervo de mapas inéditos, bases geográficas e histórico de pedidos permanece
+              armazenado dentro do próprio laboratório, sob total controle da coordenação.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-circle">02</div>
+            <h3>Velocidade na Rede Interna</h3>
+            <p>
+              Projetado para trabalhar junto ao cabeamento de alta velocidade da sala, transferindo
+              mapas pesados e modelos 3D em segundos sem congestionar a internet externa.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-circle">03</div>
+            <h3>Fila Organizada de Produção</h3>
+            <p>
+              Professores e alunos acompanham cada solicitação de plotagem, impressão 3D ou mapa em
+              Braille com status claro: recebido, em produção, pronto ou entregue.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-circle">04</div>
+            <h3>Relatórios para a Gestão</h3>
+            <p>
+              Painel consolidado com contagem de downloads e solicitações atendidas por período,
+              facilitando a prestação de contas e o planejamento de insumos do laboratório.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="implantacao">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">2. Contratação e implantação local</span>
+          <h2>Modelo chave na mão em três etapas simples</h2>
+          <p>
+            O sistema opera na estrutura física do cliente, enquanto nossa equipe cuida de todo o
+            trabalho de instalação, segurança e preparação inicial.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Etapa 1</span>
+            <h3>Aquisição dos Equipamentos</h3>
+            <p>
+              O setor de compras providencia o servidor local, os equipamentos de rede e a proteção
+              elétrica listados na especificação comercial abaixo.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Etapa 2</span>
+            <h3>Instalação Chave na Mão</h3>
+            <p>
+              A equipe da <strong>Arthur Soares Santana</strong> realiza toda a montagem,
+              instalação do <strong>CartoAcervo</strong>, proteção dos dados e testes junto às
+              estações e impressoras.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Etapa 3</span>
+            <h3>Acesso Imediato pelo Navegador</h3>
+            <p>
+              Coordenadores, docentes e alunos entram pelo navegador em qualquer computador da sala,
+              com treinamento rápido e suporte na virada de operação.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="equipamentos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">3. Lista de Compras — Infraestrutura Local</span>
+          <h2>Equipamentos necessários para operar sem lentidão</h2>
+          <p>
+            Especificação comercial pensada para cotação rápida pelo setor de compras, atendendo
+            aos 24 pontos previstos para a sala do laboratório.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipamento</th>
+                <th>Especificação Mínima (Para Cotação)</th>
+                <th>Obrigatório?</th>
+                <th>Para que serve na solução?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Servidor Local Dedicado (Rack 2U)</strong></td>
+                <td>2 processadores de linha servidor, 64 GB de memória, discos sólidos rápidos com redundância</td>
+                <td><span class="pill pill-yes">Sim</span></td>
+                <td>Hospeda o CartoAcervo, guarda os mapas digitais pesados e mantém o histórico de solicitações.</td>
+              </tr>
+              <tr>
+                <td><strong>Roteador / Proteção de Borda</strong></td>
+                <td>Roteador corporativo com proteção contra acessos indevidos e controle de tráfego</td>
+                <td><span class="pill pill-yes">Sim</span></td>
+                <td>Controla a entrada de rede da sala e protege o acervo e os equipamentos internos.</td>
+              </tr>
+              <tr>
+                <td><strong>Comutador Principal (48 portas)</strong></td>
+                <td>Equipamento corporativo de rede de alta velocidade com 48 portas</td>
+                <td><span class="pill pill-yes">Sim</span></td>
+                <td>Liga o servidor aos computadores de cartografia, à plotter e às impressoras 3D e Braille.</td>
+              </tr>
+              <tr>
+                <td><strong>Comutador Auxiliar c/ Energia</strong></td>
+                <td>Equipamento de rede com alimentação elétrica integrada pelo próprio cabo</td>
+                <td><span class="pill pill-rec">Recomendado</span></td>
+                <td>Conecta e alimenta a antena sem fio, o telefone da coordenação e as câmeras de segurança.</td>
+              </tr>
+              <tr>
+                <td><strong>Antena Sem Fio Corporativa</strong></td>
+                <td>Ponto de acesso sem fio de última geração para cobertura total da sala</td>
+                <td><span class="pill pill-rec">Recomendado</span></td>
+                <td>Garante acesso rápido de notebooks e tablets durante aulas práticas e apresentações.</td>
+              </tr>
+              <tr>
+                <td><strong>Cabeamento e Canaletas Aparentes</strong></td>
+                <td>2 caixas de cabo de alta velocidade (305 m cada), 2 painéis de 24 portas, conectores e eletrocalhas</td>
+                <td><span class="pill pill-yes">Sim</span></td>
+                <td>Entrega conexão estável em todos os 24 pontos da sala com manutenção e expansão fáceis.</td>
+              </tr>
+              <tr>
+                <td><strong>Nobreak Corporativo (Rack 2U, 3kVA)</strong></td>
+                <td>Nobreak senoidal de dupla conversão com autonomia mínima de 30 minutos</td>
+                <td><span class="pill pill-rec">Recomendado</span></td>
+                <td>Mantém o servidor e a rede protegidos contra quedas de energia, evitando perda de dados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box">
+          <strong>Resumo para o Setor de Compras:</strong> Caso a sala já conte com o ponto principal
+          de fibra do prédio e os computadores dos pesquisadores, o investimento em infraestrutura
+          concentra-se em 1 servidor dedicado, equipamentos de rede e proteção elétrica, e o kit de
+          cabeamento estruturado de alta velocidade (estimativa de referência: <strong>R$ 52.419,00</strong>
+          em equipamentos e materiais, mais mão de obra de instalação sob consulta).
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="demonstracao">
+      <div class="container demo-grid">
+        <div>
+          <span class="eyebrow eyebrow-light">4. Demonstração na Nuvem (Test Drive)</span>
+          <h2>Experimente o CartoAcervo antes da instalação local</h2>
+          <p>
+            Disponibilizamos um ambiente de avaliação em nuvem com acervo cartográfico ilustrativo
+            para que a coordenação teste na prática o download de mapas digitais e o acompanhamento
+            de pedidos físicos.
+          </p>
+          <div class="demo-credentials">
+            <div>
+              <span class="cred-label">Link de Acesso (Nuvem)</span>
+              <code>https://inserir-link-da-demo-na-nuvem</code>
+            </div>
+            <div>
+              <span class="cred-label">Usuário de Avaliação</span>
+              <code>laboratorio@cartoacervo.local</code>
+            </div>
+            <div>
+              <span class="cred-label">Senha de Demonstração</span>
+              <code>Fornecida pelo consultor técnico</code>
+            </div>
+          </div>
+          <p class="demo-note">
+            Este ambiente utiliza dados fictícios apenas para demonstração e pode ser pausado ou
+            reiniciado periodicamente entre sessões de avaliação.
+          </p>
+        </div>
+
+        <div class="demo-steps-card">
+          <h3>Roteiro de Avaliação Rápida (3 minutos)</h3>
+          <ol>
+            <li>
+              <strong>Explore o Catálogo:</strong> navegue pelas categorias
+              <em>Acervo Digital</em> e <em>Solicitações Físicas</em> ou pesquise por tema e região.
+            </li>
+            <li>
+              <strong>Simule um Download Digital:</strong> selecione uma carta geográfica, conclua a
+              solicitação gratuita e baixe o arquivo em <em>Minha Conta → Downloads</em>.
+            </li>
+            <li>
+              <strong>Acompanhe uma Encomenda Física:</strong> registre um pedido de mapa tátil 3D ou
+              plotagem e confira a atualização de status no <em>Painel de Gestão</em>.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="treinamento">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">5. Treinamento e Suporte</span>
+          <h2>Capacitação rápida para toda a equipe do laboratório</h2>
+          <p>
+            Além do manual escrito, o projeto acompanha roteiros de vídeos curtos (menos de 2 minutos
+            cada) para facilitar a adoção imediata por professores, bolsistas e alunos.
+          </p>
+        </div>
+
+        <div class="training-grid">
+          <article class="training-card">
+            <span class="duration">45–60 seg</span>
+            <h3>Vídeo 1 · Baixar Mapas Digitais</h3>
+            <p>Como pesquisar por tema ou escala, confirmar o acesso e baixar arquivos em alta resolução.</p>
+          </article>
+          <article class="training-card">
+            <span class="duration">60–75 seg</span>
+            <h3>Vídeo 2 · Solicitar Plotagem e Mapas Táteis</h3>
+            <p>Como enviar encomendas de impressão em grande formato, relevo 3D e Braille com protocolo.</p>
+          </article>
+          <article class="training-card">
+            <span class="duration">60–90 seg</span>
+            <h3>Vídeo 3 · Painel da Coordenação</h3>
+            <p>Como publicar novos mapas no acervo, atualizar a fila de produção e consultar relatórios.</p>
+          </article>
+        </div>
+
+        <div class="support-banner">
+          <div>
+            <h3>Suporte e Implantação Local</h3>
+            <p>
+              <strong>Empresa Responsável:</strong> Arthur Soares Santana &nbsp;·&nbsp;
+              <strong>Consultor Técnico:</strong> Arthur Soares Santana &nbsp;·&nbsp;
+              <strong>Prazo Estimado:</strong> 2 a 3 dias úteis após entrega dos equipamentos.
+            </p>
+          </div>
+          <div class="support-links">
+            <a class="btn btn-outline-dark" href="CartoAcervo.md">Manual Executivo (Wiki)</a>
+            <a class="btn btn-primary" href="treinamento.md">Guia de Treinamento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>CartoAcervo</strong> — Solução de Acervo Digital e Solicitações Cartográficas.</p>
+      <p>Desenvolvido e implantado por <strong>Arthur Soares Santana</strong>.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.tab;
+        document.querySelectorAll(".tab").forEach((btn) => {
+          const isActive = btn === button;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          const match = panel.id === `panel-${target}`;
+          panel.classList.toggle("active", match);
+          panel.hidden = !match;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

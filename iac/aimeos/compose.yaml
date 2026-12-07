@@ -1,0 +1,150 @@
+name: cartoacervo-aimeos
+
+x-aimeos-env: &aimeos-env
+  APP_NAME: ${APP_NAME:-CartoAcervo}
+  APP_ENV: ${APP_ENV:-production}
+  APP_DEBUG: ${APP_DEBUG:-false}
+  APP_KEY: ${APP_KEY:?Defina APP_KEY no arquivo .env}
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  APP_TIMEZONE: ${APP_TIMEZONE:-America/Sao_Paulo}
+  APP_LOCALE: ${APP_LOCALE:-pt_BR}
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_DATABASE: ${DB_DATABASE:-aimeos}
+  DB_USERNAME: ${DB_USERNAME:-aimeos}
+  DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+  CACHE_STORE: redis
+  CACHE_DRIVER: redis
+  SESSION_DRIVER: redis
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?Defina REDIS_PASSWORD no arquivo .env}
+  AIMEOS_DEMO: ${AIMEOS_DEMO:-1}
+  TRUSTED_PROXIES: "*"
+
+services:
+  db:
+    image: mariadb:10.11
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-storage-engine=InnoDB
+      - --max-allowed-packet=64M
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-aimeos}
+      MARIADB_USER: ${DB_USERNAME:-aimeos}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD no arquivo .env}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 25s
+    networks:
+      - backend
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Defina REDIS_PASSWORD no arquivo .env}
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - backend
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    image: cartoacervo/aimeos-app:latest
+    environment:
+      <<: *aimeos-env
+      CONTAINER_ROLE: app
+    volumes:
+      - aimeos-media:/var/www/html/public/aimeos
+      - aimeos-storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /var/www/html/storage/app/.aimeos_initialized && php-fpm -t >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - web
+      - backend
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+    image: cartoacervo/aimeos-web:latest
+    volumes:
+      - aimeos-media:/var/www/html/public/aimeos:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - web
+    restart: unless-stopped
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    image: cartoacervo/aimeos-app:latest
+    environment:
+      <<: *aimeos-env
+      CONTAINER_ROLE: scheduler
+    volumes:
+      - aimeos-media:/var/www/html/public/aimeos
+      - aimeos-storage:/var/www/html/storage
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  web:
+  backend:
+    internal: true
+
+volumes:
+  mariadb-data:
+  redis-data:
+  aimeos-media:
+  aimeos-storage:
