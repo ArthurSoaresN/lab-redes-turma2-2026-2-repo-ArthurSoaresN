@@ -1,4 +1,4 @@
-# Infraestrutura como Código (IaC) — Aimeos (`CartoAcervo`)
+# Infraestrutura como Código (IaC) — Aimeos (`TerraDrop`)
 
 Esta pasta contém toda a automação necessária para provisionar a plataforma open-source **Aimeos** (PHP 8.3 / Laravel, Nginx, MariaDB 10.11, Redis 7 e Caddy HTTPS) de forma reprodutível, tanto no ambiente piloto **AWS Academy Learner Lab** quanto no servidor físico local do **Laboratório de Cartografia e Ensino de Geografia**.
 
@@ -33,7 +33,7 @@ docker compose config --quiet
 docker compose up -d --build --wait --wait-timeout 420
 
 # 3. Crie o Super Administrador do painel /admin
-docker compose exec app php artisan aimeos:account --super admin@cartoacervo.local
+docker compose exec app php artisan aimeos:account --super admin@terradrop.local
 ```
 
 Acesse localmente (ou via túnel SSH `ssh -N -L 127.0.0.1:8080:127.0.0.1:8080 ubuntu@IP_PUBLICO`):
@@ -68,5 +68,5 @@ docker compose logs -f --tail=100 app web
 docker compose exec app php artisan aimeos:cache
 
 # Criar conta de Editor (bolsistas/técnicos do laboratório)
-docker compose exec app php artisan aimeos:account --editor laboratorio@cartoacervo.local
+docker compose exec app php artisan aimeos:account --editor laboratorio@terradrop.local
 ```

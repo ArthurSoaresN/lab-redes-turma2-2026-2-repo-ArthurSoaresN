@@ -1,7 +1,7 @@
-name: cartoacervo-aimeos
+name: terradrop-aimeos
 
 x-aimeos-env: &aimeos-env
-  APP_NAME: ${APP_NAME:-CartoAcervo}
+  APP_NAME: ${APP_NAME:-TerraDrop}
   APP_ENV: ${APP_ENV:-production}
   APP_DEBUG: ${APP_DEBUG:-false}
   APP_KEY: ${APP_KEY:?Defina APP_KEY no arquivo .env}
@@ -74,7 +74,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: app
-    image: cartoacervo/aimeos-app:latest
+    image: terradrop/aimeos-app:latest
     environment:
       <<: *aimeos-env
       CONTAINER_ROLE: app
@@ -102,7 +102,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: web
-    image: cartoacervo/aimeos-web:latest
+    image: terradrop/aimeos-web:latest
     volumes:
       - aimeos-media:/var/www/html/public/aimeos:ro
     ports:
@@ -124,7 +124,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: app
-    image: cartoacervo/aimeos-app:latest
+    image: terradrop/aimeos-app:latest
     environment:
       <<: *aimeos-env
       CONTAINER_ROLE: scheduler

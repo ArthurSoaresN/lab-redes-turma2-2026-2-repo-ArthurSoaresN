@@ -10,7 +10,7 @@
 
 ## 1. BOM Principal — Infraestrutura de Rede e Servidor Local (Aimeos / GIS)
 
-Os 10 itens abaixo consolidam a lista oficial de materiais de infraestrutura de rede e servidor dimensionada para os **24 pontos Cat6A** (20 dados, 1 voz, 2 CFTV, 1 Wi-Fi) e hospedagem local da plataforma **Aimeos** (`CartoAcervo`):
+Os 10 itens abaixo consolidam a lista oficial de materiais de infraestrutura de rede e servidor dimensionada para os **24 pontos Cat6A** (20 dados, 1 voz, 2 CFTV, 1 Wi-Fi) e hospedagem local da plataforma **Aimeos** (`TerraDrop`):
 
 | Item | Descrição Técnica | Qtd | Valor Unitário Estimado (R$) | Valor Total Estimado (R$) |
 | :---: | :--- | :---: | ---: | ---: |
@@ -49,7 +49,7 @@ Dependendo do que já estiver disponível no patrimônio do bloco departamental 
 
 ## 3. Estimativa de Custos do Ambiente Piloto (AWS Academy Learner Lab)
 
-Para validar o portal **Aimeos (`CartoAcervo`)** com a coordenação do laboratório antes da aquisição do servidor local de R$ 25.000,00, o piloto executa em nuvem AWS sob os créditos acadêmicos da disciplina:
+Para validar o portal **Aimeos (`TerraDrop`)** com a coordenação do laboratório antes da aquisição do servidor local de R$ 25.000,00, o piloto executa em nuvem AWS sob os créditos acadêmicos da disciplina:
 
 | Recurso AWS (`us-east-1`) | Especificação | Custo Estimado sob Demanda | Observação |
 | --- | --- | --- | --- |

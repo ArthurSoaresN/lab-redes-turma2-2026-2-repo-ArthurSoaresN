@@ -1,6 +1,6 @@
 # Validação e Evidências da Demonstração na AWS
 
-Este documento registra o protocolo de validação técnica e funcional da implantação do **Aimeos** (apresentado no Manual Executivo como **`CartoAcervo`**) no ambiente piloto **AWS Academy Learner Lab**.
+Este documento registra o protocolo de validação técnica e funcional da implantação do **Aimeos** (apresentado no Manual Executivo como **`TerraDrop`**) no ambiente piloto **AWS Academy Learner Lab**.
 
 > **Nota para conclusão da entrega:** após executar o roteiro de implantação em [`02-implantacao-aws.md`](02-implantacao-aws.md) na sua sessão ativa do Learner Lab, atualize os campos entre colchetes (`[...]`) abaixo com a data, o IPv4 público/domínio real e os resultados observados no seu ambiente.
 
@@ -11,7 +11,7 @@ Este documento registra o protocolo de validação técnica e funcional da impla
 - **Data da Validação:** `[PREENCHER DATA — ex.: XX/12/2026]`
 - **Responsável Técnico:** Arthur Soares Santana
 - **Ambiente:** AWS Academy Learner Lab (`us-east-1`)
-- **Instância EC2:** `cartoacervo-aimeos-demo` — `t3.medium` (2 vCPUs, 4 GiB RAM), Ubuntu Server 24.04 LTS (`x86_64`), EBS `gp3` de 40 GiB
+- **Instância EC2:** `terradrop-aimeos-demo` — `t3.medium` (2 vCPUs, 4 GiB RAM), Ubuntu Server 24.04 LTS (`x86_64`), EBS `gp3` de 40 GiB
 - **Software Livre Implantado:** Aimeos (Laravel / PHP 8.3-FPM) + Nginx 1.27 + MariaDB 10.11 + Redis 7 + Caddy 2 (HTTPS)
 - **URL da Demonstração:** `[https://SEU_IP_OU_DOMINIO]`
 
@@ -38,7 +38,7 @@ Execute cada teste abaixo e registre o resultado obtido (substituindo `Pendente`
 
 ## 3. Massa de Dados Utilizada na Validação
 
-Para demonstrar os dois cenários reais do **Laboratório de Cartografia e Ensino de Geografia**, utilize os itens de referência descritos em [`demo/catalogo-cartoacervo-exemplo.csv`](demo/catalogo-cartoacervo-exemplo.csv):
+Para demonstrar os dois cenários reais do **Laboratório de Cartografia e Ensino de Geografia**, utilize os itens de referência descritos em [`demo/catalogo-terradrop-exemplo.csv`](demo/catalogo-terradrop-exemplo.csv):
 
 - **Produtos Digitais (Download imediato):**
   - `CART-DIG-001` — Carta Topográfica de Itabaiana e Campus Prof. Alberto Carvalho (GeoTIFF / PDF 300 DPI)

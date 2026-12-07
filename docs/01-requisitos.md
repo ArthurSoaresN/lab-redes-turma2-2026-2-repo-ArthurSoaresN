@@ -3,7 +3,7 @@
 - **Autor / Consultor Técnico:** Arthur Soares Santana
 - **Cliente:** Laboratório de Cartografia e Ensino de Geografia — Campus Professor Alberto Carvalho (Profª Leia de Andrade)
 - **Software Livre Selecionado:** [Aimeos](https://github.com/aimeos/aimeos) (plataforma open-source em PHP/Laravel com banco de dados relacional)
-- **Nome Comercial da Solução (Manual Executivo):** `CartoAcervo`
+- **Nome Comercial da Solução (Manual Executivo):** `TerraDrop`
 - **Metodologias Aplicadas:** Engenharia de Redes Top-Down (Oppenheimer) e Governança, Segurança e Gerência de Redes (Stallings)
 
 ---
@@ -21,7 +21,7 @@ O laboratório desenvolve atividades simultâneas de ensino, pesquisa e extensã
 
 1. **Estruturar uma rede física de alta largura de banda (até 10 Gbps na LAN):** eliminar gargalos na transferência de arquivos pesados de geoprocessamento (imagens de satélite, ortomosaicos GeoTIFF, camadas vetoriais e modelos 3D) entre as estações de trabalho, os equipamentos de impressão e o servidor local.
 2. **Segmentar e proteger o tráfego de rede:** isolar logicamente o servidor de aplicação, os ativos de gerência, as estações de trabalho, os periféricos de impressão crítica, a telefonia IP, o videomonitoramento (CFTV) e o acesso sem fio.
-3. **Implantar o portal institucional de acervo e solicitações baseado em Aimeos (`CartoAcervo`):** centralizar em uma única plataforma web o catálogo de mapas digitais para download e o fluxo de pedidos sob encomenda de impressões em Plotter e materiais táteis (3D e Braille).
+3. **Implantar o portal institucional de acervo e solicitações baseado em Aimeos (`TerraDrop`):** centralizar em uma única plataforma web o catálogo de mapas digitais para download e o fluxo de pedidos sob encomenda de impressões em Plotter e materiais táteis (3D e Braille).
 4. **Garantir viabilidade de aquisição pública e validação prévia:** fundamentar a especificação de materiais em descrições técnicas neutras compatíveis com o Portal Nacional de Contratações Públicas (PNCP / Lei nº 14.133/2021) e validar a aplicação em ambiente piloto na nuvem AWS antes da aquisição do hardware local.
 
 ---
@@ -30,7 +30,7 @@ O laboratório desenvolve atividades simultâneas de ensino, pesquisa e extensã
 
 A plataforma open-source **Aimeos** (licença LGPLv3/MIT no ecossistema Laravel) foi selecionada por oferecer, nativamente em arquitetura modular e de alto desempenho, gestão unificada de catálogo, controle de acesso, entrega de ativos digitais e fluxo completo de pedidos físicos sob demanda.
 
-No contexto do Laboratório de Cartografia e Ensino de Geografia, o Aimeos será implantado como o **Portal Oficial de Acervo Digital e Solicitação de Materiais Cartográficos** (apresentado aos gestores sob a marca comercial exclusiva **`CartoAcervo`**), atendendo a dois fluxos complementares:
+No contexto do Laboratório de Cartografia e Ensino de Geografia, o Aimeos será implantado como o **Portal Oficial de Acervo Digital e Solicitação de Materiais Cartográficos** (apresentado aos gestores sob a marca comercial exclusiva **`TerraDrop`**), atendendo a dois fluxos complementares:
 
 | Fluxo de Serviço | Tipo de Item no Aimeos | Público Atendido | Aplicação Prática no Laboratório |
 | --- | --- | --- | --- |
@@ -122,4 +122,4 @@ Seguindo a metodologia **Top-Down de Oppenheimer**, os requisitos de negócio tr
 
 1. **Validação Funcional do Serviço (Piloto AWS):** Aimeos acessível via HTTPS, com catálogo demonstrativo contendo produtos digitais (mapas/bases GIS para download) e produtos físicos sob encomenda (impressão Plotter, 3D e Braille), além de autenticação administrativa e fluxo completo de pedido.
 2. **Validação de Infraestrutura como Código:** reconstrução idêntica do ambiente Aimeos a partir da pasta [`/iac/aimeos`](../iac/aimeos/) usando Docker Compose, sem exposição pública das portas de banco de dados (`3306`) e Redis (`6379`).
-3. **Conformidade de Engenharia:** aprovação do Projeto Lógico ([`03-projeto-logico.md`](03-projeto-logico.md)), Projeto Físico ([`04-projeto-fisico.md`](04-projeto-fisico.md)), Orçamento/BOM ([`05-orcamento.md`](05-orcamento.md)) e Manual Executivo ([`../landing-page/CartoAcervo.md`](../landing-page/CartoAcervo.md)).
+3. **Conformidade de Engenharia:** aprovação do Projeto Lógico ([`03-projeto-logico.md`](03-projeto-logico.md)), Projeto Físico ([`04-projeto-fisico.md`](04-projeto-fisico.md)), Orçamento/BOM ([`05-orcamento.md`](05-orcamento.md)) e Manual Executivo ([`../landing-page/TerraDrop.md`](../landing-page/TerraDrop.md)).

@@ -1,6 +1,6 @@
-# Manual de Primeiros Passos e Treinamento Rápido — CartoAcervo
+# Manual de Primeiros Passos e Treinamento Rápido — TerraDrop
 
-Este material orienta professores, alunos, pesquisadores e a equipe de coordenação do laboratório sobre como utilizar o portal **CartoAcervo** no dia a dia, além de estruturar os roteiros curtos para gravação dos vídeos de treinamento rápido (*screencasts*).
+Este material orienta professores, alunos, pesquisadores e a equipe de coordenação do laboratório sobre como utilizar o portal **TerraDrop** no dia a dia, além de estruturar os roteiros curtos para gravação dos vídeos de treinamento rápido (*screencasts*).
 
 ---
 
@@ -9,7 +9,7 @@ Este material orienta professores, alunos, pesquisadores e a equipe de coordena�
 ### Como acessar a partir dos computadores do laboratório
 
 1. Abra o navegador web de sua preferência (Chrome, Edge ou Firefox) em qualquer estação de trabalho do laboratório ou dispositivo conectado à rede sem fio autorizada.
-2. Digite na barra de endereços o link do **CartoAcervo** fornecido pela coordenação (na implantação local, o endereço interno do laboratório; durante o período de testes, o link da demonstração em nuvem).
+2. Digite na barra de endereços o link do **TerraDrop** fornecido pela coordenação (na implantação local, o endereço interno do laboratório; durante o período de testes, o link da demonstração em nuvem).
 3. Navegue livremente pelas categorias do catálogo ou clique em **Entrar / Minha Conta** no canto superior direito para acessar com seu e-mail institucional e senha.
 
 ### Perfis de Acesso no Portal
@@ -24,7 +24,7 @@ Este material orienta professores, alunos, pesquisadores e a equipe de coordena�
 
 ## 2. Roteiro dos Vídeos de Treinamento Rápido (Screencasts)
 
-Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segundos cada), ideais para publicação junto à página Wiki do **CartoAcervo** e treinamento de novos alunos no início de cada semestre.
+Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segundos cada), ideais para publicação junto à página Wiki do **TerraDrop** e treinamento de novos alunos no início de cada semestre.
 
 ### Vídeo 1 · Consultar e Baixar um Mapa Digital (45–60 segundos)
 
@@ -32,7 +32,7 @@ Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segun
 - **Objetivo:** Mostrar como localizar uma carta geográfica ou base digital e realizar o download com segurança.
 
 **Passo a passo da gravação:**
-1. Exiba a tela inicial do **CartoAcervo** e clique na categoria **Acervo Digital (Download)**.
+1. Exiba a tela inicial do **TerraDrop** e clique na categoria **Acervo Digital (Download)**.
 2. Utilize o campo de busca para localizar o item *"Carta Topográfica — Campus e Entorno"* (ou *"Base Hidrográfica"*).
 3. Abra a ficha do mapa, destacando a descrição técnica (escala, formato de arquivo e autoria).
 4. Clique em **Solicitar / Adicionar**, conclua a confirmação gratuita autenticado com a conta de usuário e abra **Minha Conta → Downloads**.
@@ -46,7 +46,7 @@ Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segun
 - **Objetivo:** Demonstrar como registrar uma encomenda física sem formulários de papel ou mensagens soltas.
 
 **Passo a passo da gravação:**
-1. Na página inicial do **CartoAcervo**, acesse a categoria **Solicitações Físicas (Plotagem e Cartografia Tátil)**.
+1. Na página inicial do **TerraDrop**, acesse a categoria **Solicitações Físicas (Plotagem e Cartografia Tátil)**.
 2. Selecione o serviço *"Fabricação de Mapa Tátil em Relevo (Impressão 3D)"* ou *"Impressão de Mapa em Grande Formato (Plotter)"*.
 3. Escolha as especificações disponíveis (formato da folha, tipo de acabamento/relevo ou inclusão de legenda em Braille) e informe nos comentários do pedido o nome da disciplina ou escola atendida.
 4. Confirme a solicitação e destaque o **número de protocolo do pedido** exibido na tela.
@@ -70,5 +70,5 @@ Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segun
 ## 3. Dicas Rápidas de Boas Práticas para Usuários
 
 - **Nomenclatura clara ao cadastrar mapas:** informe sempre o título da região, a escala aproximada (ex.: `1:25.000`) e o ano de referência para facilitar buscas futuras.
-- **Pedidos físicos com antecedência:** impressões em relevo 3D e plotagens de grande formato demandam tempo de máquina; registre a solicitação pelo **CartoAcervo** com antecedência mínima combinada com a coordenação.
+- **Pedidos físicos com antecedência:** impressões em relevo 3D e plotagens de grande formato demandam tempo de máquina; registre a solicitação pelo **TerraDrop** com antecedência mínima combinada com a coordenação.
 - **Suporte técnico:** em caso de dúvidas de acesso ou necessidade de novos cadastros de conta, entre em contato com a coordenação do laboratório ou com o consultor responsável pela implantação (**Arthur Soares Santana**).

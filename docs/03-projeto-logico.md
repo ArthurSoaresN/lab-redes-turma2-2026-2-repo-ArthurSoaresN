@@ -85,7 +85,7 @@ A política do Firewall de Borda adota o princípio de **privilégio mínimo e n
 
 | Regra | Origem | Destino | Protocolo / Porta | Ação | Finalidade Técnica |
 | :---: | --- | --- | --- | :---: | --- |
-| **ACL-01** | `VLAN 30 (USR-GIS)`, `VLAN 60 (WIFI-LAB)` | `VLAN 20 (10.27.40.18)` | `TCP 443`, `TCP 80` (redirect) | **ALLOW** | Acesso HTTPS ao portal Aimeos (`CartoAcervo`) para catálogo digital e solicitações físicas |
+| **ACL-01** | `VLAN 30 (USR-GIS)`, `VLAN 60 (WIFI-LAB)` | `VLAN 20 (10.27.40.18)` | `TCP 443`, `TCP 80` (redirect) | **ALLOW** | Acesso HTTPS ao portal Aimeos (`TerraDrop`) para catálogo digital e solicitações físicas |
 | **ACL-02** | `VLAN 30 (USR-GIS)` | `VLAN 35 (PROD-CART)` | `TCP 9100`, `TCP 631`, `TCP 443` | **ALLOW** | Envio de mapas/arquivos das estações GIS para Plotter, Impressora 3D e Impressora Braille |
 | **ACL-03** | `VLAN 60 (WIFI-LAB)` | `VLAN 35 (PROD-CART)` | `ANY` | **DENY** | Impede impressões não autorizadas na Plotter, 3D ou Braille a partir de dispositivos móveis |
 | **ACL-04** | `VLAN 40 (VOZ-VOIP)` | Servidor PBX/SIP Institucional | `UDP/TCP 5060–5061`, `UDP 10000–20000` | **ALLOW** | Sinalização SIP e mídia de voz RTP com marcação QoS DSCP EF (46) |

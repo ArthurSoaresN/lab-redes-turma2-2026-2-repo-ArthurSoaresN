@@ -91,7 +91,7 @@ O rack fechado de piso/parede padrão 19" com altura de **16U** concentra todos 
 | **U08** | Guia de Cabo Horizontal | 1U | Organização dos patch cords Cat6A entre Patch Panel 02 e Switch PoE |
 | **U07** | DIO — Distribuidor Interno Óptico | 1U | Bandeja de fusão e acopladores ópticos do backbone até o datacenter do campus |
 | **U06** | Espaço Vago / Reserva Térmica | 1U | Dissipação de calor acima do servidor e reserva para expansão futura |
-| **U05–U04** | Servidor de Rack 2U (Linux/Docker — Aimeos) | 2U | 2x Intel Xeon, 64 GB RAM, SSD NVMe em RAID — hospeda o portal `CartoAcervo` e bases GIS |
+| **U05–U04** | Servidor de Rack 2U (Linux/Docker — Aimeos) | 2U | 2x Intel Xeon, 64 GB RAM, SSD NVMe em RAID — hospeda o portal `TerraDrop` e bases GIS |
 | **U03** | Espaço Vago / Reserva | 1U | Espaço de ventilação entre NoBreak e Servidor (ou futuro NAS de backup) |
 | **U02–U01** | NoBreak Senoidal Online Dupla Conversão 3kVA | 2U | Base do rack (maior peso); autonomia mínima de 30 minutos para os ativos críticos |
 

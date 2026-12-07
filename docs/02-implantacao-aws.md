@@ -1,6 +1,6 @@
 # Implantação do Aimeos na AWS EC2 (Piloto e Homologação)
 
-Este roteiro descreve, passo a passo, como provisionar a instância virtual na **AWS EC2** (ambiente **AWS Academy Learner Lab** da disciplina), implantar a pilha conteinerizada do **Aimeos** via Docker Compose, habilitar **HTTPS automático** com Caddy e preparar o ambiente de demonstração do portal **`CartoAcervo`** para testes do Laboratório de Cartografia e Ensino de Geografia.
+Este roteiro descreve, passo a passo, como provisionar a instância virtual na **AWS EC2** (ambiente **AWS Academy Learner Lab** da disciplina), implantar a pilha conteinerizada do **Aimeos** via Docker Compose, habilitar **HTTPS automático** com Caddy e preparar o ambiente de demonstração do portal **`TerraDrop`** para testes do Laboratório de Cartografia e Ensino de Geografia.
 
 > Todos os arquivos de automação referenciados neste guia estão versionados em [`/iac/aimeos/`](../iac/aimeos/).
 
@@ -12,7 +12,7 @@ Acesse o console da AWS pelo portal do **AWS Academy Learner Lab** (inicie a ses
 
 | Parâmetro | Valor Recomendado para o Piloto |
 | --- | --- |
-| **Nome da Instância** | `cartoacervo-aimeos-demo` |
+| **Nome da Instância** | `terradrop-aimeos-demo` |
 | **Sistema Operacional (AMI)** | Ubuntu Server 24.04 LTS (64 bits, `x86_64`) |
 | **Tipo de Instância** | `t3.medium` (2 vCPUs, 4 GiB RAM) — mínimo funcional para build do Composer + PHP-FPM + MariaDB + Redis |
 | **Armazenamento (EBS)** | 40 GiB `gp3` (criptografado, quando habilitado no laboratório) |
@@ -70,7 +70,7 @@ if [ ! -e .env ]; then
     db_root_pass=$(openssl rand -hex 24)
     redis_pass=$(openssl rand -hex 24)
     cat <<EOF > .env
-APP_NAME=CartoAcervo
+APP_NAME=TerraDrop
 APP_ENV=production
 APP_DEBUG=false
 APP_KEY=${app_key}
@@ -115,10 +115,10 @@ Crie a conta **Super Administrador** (para a coordenação/equipe técnica) e, o
 
 ```bash
 # Super Administrador (acesso completo ao painel /admin)
-sudo docker compose exec app php artisan aimeos:account --super admin@cartoacervo.local
+sudo docker compose exec app php artisan aimeos:account --super admin@terradrop.local
 
 # Editor de Catálogo e Pedidos (acesso restrito a produtos, mídias e pedidos)
-sudo docker compose exec app php artisan aimeos:account --editor laboratorio@cartoacervo.local
+sudo docker compose exec app php artisan aimeos:account --editor laboratorio@terradrop.local
 ```
 
 ---
@@ -138,7 +138,7 @@ Abra no navegador:
 
 ### Configuração dos Produtos do Laboratório de Cartografia
 
-No painel `/admin`, cadastre os itens demonstrativos do laboratório (conforme a massa de dados de referência em [`demo/catalogo-cartoacervo-exemplo.csv`](demo/catalogo-cartoacervo-exemplo.csv)):
+No painel `/admin`, cadastre os itens demonstrativos do laboratório (conforme a massa de dados de referência em [`demo/catalogo-terradrop-exemplo.csv`](demo/catalogo-terradrop-exemplo.csv)):
 
 1. **Categoria `Acervo Digital (Download)`:**
    - Cadastre mapas digitais e bases GIS (ex.: *Carta Topográfica — Campus Itabaiana e Entorno (GeoTIFF/PDF)* e *Base Vetorial Hidrográfica de Sergipe (Shapefile/QGIS)*).
@@ -147,8 +147,8 @@ No painel `/admin`, cadastre os itens demonstrativos do laboratório (conforme a
 2. **Categoria `Solicitações Físicas (Plotter e Cartografia Tátil)`:**
    - Cadastre os serviços sob encomenda (ex.: *Impressão de Mapa em Grande Formato — Plotter A0/A1*, *Mapa Tátil em Relevo — Impressão 3D PLA* e *Mapa Escolar com Legenda em Braille*).
    - Cadastre atributos selecionáveis ou campos de especificação (escala, tamanho da folha, tipo de filamento/papel, disciplina/projeto solicitante) para acompanhamento do status de produção na fila de pedidos.
-3. **Personalização da Marca (`CartoAcervo`):**
-   - Ajuste o título do site, logotipo do laboratório e textos institucionais na aba **Configurações / Locale / Site** para que o ambiente de demonstração exiba a identidade visual **`CartoAcervo`**.
+3. **Personalização da Marca (`TerraDrop`):**
+   - Ajuste o título do site, logotipo do laboratório e textos institucionais na aba **Configurações / Locale / Site** para que o ambiente de demonstração exiba a identidade visual **`TerraDrop`**.
 
 ---
 
@@ -188,7 +188,7 @@ Antes de qualquer atualização ou encerramento da instância piloto, realize o 
 ```bash
 cd ~/aimeos
 umask 077
-backup_dir=$(mktemp -d "$HOME/cartoacervo-backup-XXXXXXXX")
+backup_dir=$(mktemp -d "$HOME/terradrop-backup-XXXXXXXX")
 
 # 1. Dump lógico consistente do MariaDB (InnoDB)
 sudo docker compose exec -T db sh -c \

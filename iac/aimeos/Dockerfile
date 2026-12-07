@@ -44,7 +44,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Ajustes de PHP para arquivos cartográficos de grande porte (512 MB)
-COPY php.ini /usr/local/etc/php/conf.d/99-cartoacervo.ini
+COPY php.ini /usr/local/etc/php/conf.d/99-terradrop.ini
 
 WORKDIR /var/www/html
 
