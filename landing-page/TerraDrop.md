@@ -47,7 +47,7 @@ Para que nossa equipe instale o **TerraDrop** localmente e o portal opere com fl
 | **Cabeamento e Infraestrutura de Parede** | Cabos de rede de alta velocidade (2 caixas de 305 m), 2 painéis organizadores de 24 portas, conectores, canaletas e eletrocalhas aparentes | Sim | Garante conexões estáveis e velozes até os 24 pontos previstos na sala, com manutenção simples. |
 | **Nobreak Corporativo (Rack 2U, 3kVA)** | Nobreak senoidal de dupla conversão com autonomia mínima de 30 minutos | Recomendado | Protege o servidor e os equipamentos de rede contra quedas ou oscilações de energia, evitando perda de dados e pedidos. |
 
-> **Resumo para o Setor de Compras:** *Caso a unidade já conte com o enlace principal de fibra do prédio e as estações de trabalho da sala, o investimento de infraestrutura para operar o **TerraDrop** localmente concentra-se na aquisição de 1 servidor dedicado, equipamentos de rede e segurança, 1 nobreak corporativo e o kit de cabeamento estruturado de alta velocidade (estimado em R$ 52.419,00 em equipamentos e materiais, além da mão de obra de instalação).*
+> **Resumo para o Setor de Compras:** *Caso a unidade já conte com o enlace principal de fibra do prédio e as estações de trabalho da sala, o investimento de infraestrutura para operar o **TerraDrop** localmente concentra-se na aquisição de 1 servidor dedicado, equipamentos de rede e segurança, 1 nobreak corporativo e o kit de cabeamento estruturado de alta velocidade (estimado em R$ 48.934,00 em equipamentos e materiais, além da mão de obra de instalação).*
 
 ---
 

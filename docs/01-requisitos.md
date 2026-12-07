@@ -104,8 +104,8 @@ Seguindo a metodologia **Top-Down de Oppenheimer**, os requisitos de negócio tr
 ### 5.2 Viabilidade Econômica e Contratação Pública (PNCP)
 
 - **Redução de Custo de Software (TCO):** o uso de Software Livre (Linux Ubuntu Server, Docker, Aimeos, MariaDB, Redis, Nginx/Caddy) elimina 100% dos custos de licenças proprietárias de e-commerce, sistema operacional de servidor e banco de dados.
-- **Orçamentação aderente à Administração Pública:** os componentes de infraestrutura foram estimados com base em referências do **Portal Nacional de Contratações Públicas (PNCP)**, totalizando **R$ 52.419,00** nos equipamentos e materiais de rede/servidor (excluindo mão de obra sob consulta e periféricos finalísticos da área de trabalho). Conforme a Lei nº 14.133/2021, todas as especificações de edital utilizam características técnicas neutras, citando modelos apenas como referência de desempenho equivalente ou superior.
-- **Mitigação de Risco Financeiro:** a validação prévia na AWS permite testar o fluxo de acervo digital e solicitações táteis por uma fração de custo (usando créditos acadêmicos do Learner Lab) antes de comprometer o investimento de R$ 25.000,00 no servidor físico local.
+- **Orçamentação aderente à Administração Pública:** os componentes de infraestrutura foram estimados com base em referências do **Portal Nacional de Contratações Públicas (PNCP)**, totalizando **R$ 48.934,00** nos equipamentos e materiais de rede/servidor — dentro do teto orçamentário de R$ 50.000,00 (excluindo mão de obra sob consulta e periféricos finalísticos da área de trabalho). Conforme a Lei nº 14.133/2021, todas as especificações de edital utilizam características técnicas neutras, citando modelos apenas como referência de desempenho equivalente ou superior.
+- **Mitigação de Risco Financeiro:** a validação prévia na AWS permite testar o fluxo de acervo digital e solicitações táteis por uma fração de custo (usando créditos acadêmicos do Learner Lab) antes de comprometer o investimento de R$ 23.480,00 no servidor físico local.
 
 ### 5.3 Viabilidade Operacional e Riscos Identificados
 

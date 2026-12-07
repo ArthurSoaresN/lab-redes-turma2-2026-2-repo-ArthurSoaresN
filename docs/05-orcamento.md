@@ -14,17 +14,17 @@ Os 10 itens abaixo consolidam a lista oficial de materiais de infraestrutura de 
 
 | Item | Descrição Técnica | Qtd | Valor Unitário Estimado (R$) | Valor Total Estimado (R$) |
 | :---: | :--- | :---: | ---: | ---: |
-| **01** | Servidor de Rack 2U (Mínimo: 2x Intel Xeon, 64 GB RAM, SSD NVMe em RAID) para hospedagem de bases GIS e contêineres Aimeos | 01 | R$ 25.000,00 | R$ 25.000,00 |
-| **02** | Switch Core L2/L3 Gerenciável de Alta Capacidade, 48 Portas (Ref. técnica equivalente ou superior: `S7500-48Y8C`) | 01 | R$ 8.000,00 | R$ 8.000,00 |
-| **03** | Switch de Acesso Gerenciável PoE 2.5G para alimentação do Access Point Wi-Fi, Telefone IP e Câmeras CFTV (Ref. técnica equivalente ou superior: `Fusion 2.5G PoE`) | 01 | R$ 1.850,00 | R$ 1.850,00 |
-| **04** | Ponto de Acesso Sem Fio (Access Point) Wi-Fi 7 corporativo com suporte a PoE+ (Ref. técnica equivalente ou superior: `EAP773`) | 01 | R$ 2.769,00 | R$ 2.769,00 |
-| **05** | Roteador / Firewall Corporativo de Borda Dedicado (com suporte a VLAN 802.1Q, ACLs stateful e QoS) | 01 | R$ 4.000,00 | R$ 4.000,00 |
-| **06** | NoBreak (UPS) Senoidal Online Dupla Conversão (Rack 2U, 3kVA) com autonomia mínima de 30 minutos | 01 | R$ 6.000,00 | R$ 6.000,00 |
-| **07** | Caixa de Cabo de Rede Cat6A UTP (305 metros) — total de 610 m para 24 pontos + margem técnica | 02 | R$ 1.200,00 | R$ 2.400,00 |
-| **08** | Patch Panel Cat6A de 24 portas (padrão Rack 19") | 02 | R$ 450,00 | R$ 900,00 |
-| **09** | Conectores RJ-45 Cat6A, Patch Cords Cat6A de 1,5 m a 2 m e material de infraestrutura (eletrocalhas/canaletas aparentes e fixações) | 1 Lote | R$ 1.500,00 | R$ 1.500,00 |
+| **01** | Servidor de Rack 2U (Mínimo: 2x Intel Xeon, 64 GB RAM, SSD NVMe em RAID) para hospedagem de bases GIS e contêineres Aimeos | 01 | R$ 23.480,00 | R$ 23.480,00 |
+| **02** | Switch Core L2/L3 Gerenciável de Alta Capacidade, 48 Portas (Ref. técnica equivalente ou superior: `S7500-48Y8C`) | 01 | R$ 7.490,00 | R$ 7.490,00 |
+| **03** | Switch de Acesso Gerenciável PoE 2.5G para alimentação do Access Point Wi-Fi, Telefone IP e Câmeras CFTV (Ref. técnica equivalente ou superior: `Fusion 2.5G PoE`) | 01 | R$ 1.745,00 | R$ 1.745,00 |
+| **04** | Ponto de Acesso Sem Fio (Access Point) Wi-Fi 7 corporativo com suporte a PoE+ (Ref. técnica equivalente ou superior: `EAP773`) | 01 | R$ 2.589,00 | R$ 2.589,00 |
+| **05** | Roteador / Firewall Corporativo de Borda Dedicado (com suporte a VLAN 802.1Q, ACLs stateful e QoS) | 01 | R$ 3.690,00 | R$ 3.690,00 |
+| **06** | NoBreak (UPS) Senoidal Online Dupla Conversão (Rack 2U, 3kVA) com autonomia mínima de 30 minutos | 01 | R$ 5.540,00 | R$ 5.540,00 |
+| **07** | Caixa de Cabo de Rede Cat6A UTP (305 metros) — total de 610 m para 24 pontos + margem técnica | 02 | R$ 1.120,00 | R$ 2.240,00 |
+| **08** | Patch Panel Cat6A de 24 portas (padrão Rack 19") | 02 | R$ 415,00 | R$ 830,00 |
+| **09** | Conectores RJ-45 Cat6A, Patch Cords Cat6A de 1,5 m a 2 m e material de infraestrutura (eletrocalhas/canaletas aparentes e fixações) | 1 Lote | R$ 1.330,00 | R$ 1.330,00 |
 | **10** | Mão de obra de Instalação, Lançamento de Cabos, Configuração de Ativos e Certificação de 24 Pontos Cat6A | 1 Lote | Sob Consulta | Sob Consulta |
-| | **Subtotal Estimado de Equipamentos e Materiais (Itens 01 a 09)** | | | **R$ 52.419,00** |
+| | **Subtotal Estimado de Equipamentos e Materiais (Itens 01 a 09)** | | | **R$ 48.934,00** |
 
 ### Notas de Dimensionamento da BOM Principal
 
@@ -49,7 +49,7 @@ Dependendo do que já estiver disponível no patrimônio do bloco departamental 
 
 ## 3. Estimativa de Custos do Ambiente Piloto (AWS Academy Learner Lab)
 
-Para validar o portal **Aimeos (`TerraDrop`)** com a coordenação do laboratório antes da aquisição do servidor local de R$ 25.000,00, o piloto executa em nuvem AWS sob os créditos acadêmicos da disciplina:
+Para validar o portal **Aimeos (`TerraDrop`)** com a coordenação do laboratório antes da aquisição do servidor local de R$ 23.480,00, o piloto executa em nuvem AWS sob os créditos acadêmicos da disciplina:
 
 | Recurso AWS (`us-east-1`) | Especificação | Custo Estimado sob Demanda | Observação |
 | --- | --- | --- | --- |
