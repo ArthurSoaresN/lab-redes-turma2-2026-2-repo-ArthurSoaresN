@@ -527,11 +527,31 @@ tbody tr:last-child td {
   opacity: 0.85;
 }
 
+.demo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 .demo-steps-card {
   background: #ffffff;
   color: var(--ink);
   border-radius: var(--radius);
   padding: 1.65rem;
+}
+
+.demo-video-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.demo-video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .demo-steps-card ol {

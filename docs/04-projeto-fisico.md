@@ -49,31 +49,31 @@ flowchart LR
 
 O rack fechado de piso/parede padrão 19" com altura de **16U** concentra todos os ativos de rede, terminações de cabeamento estruturado e fibra óptica, servidor local da plataforma **Aimeos** e proteção elétrica. Os equipamentos mais pesados (NoBreak 3kVA e Servidor 2U) ficam posicionados na base para estabilidade mecânica e melhor fluxo térmico ascendente em direção ao sistema de exaustão no teto.
 
-```text
-======================================================================
-                 SISTEMA DE EXAUSTÃO (TETO DO RACK 16U)
-======================================================================
-[U16] [=================== CALHA DE TOMADAS (PDU) 8T ======================]
+```
+============================================================================
+                   SISTEMA DE EXAUSTÃO (TETO DO RACK 16U)
+============================================================================
+[U16] [==================== CALHA DE TOMADAS (PDU) 8T =====================]
 [U15] [=================== ROTEADOR / FIREWALL DE BORDA ===================]
-[U14] [------------------ GUIA DE CABO HORIZONTAL 1U ---------------------]
-[U13] [=================== SWITCH CORE L2/L3 (48 Portas / Ref. S7500) =====]
-[U12] [=================== PATCH PANEL 01 (CAT6A 24P - DADOS/GIS/PROD) ===]
-[U11] [------------------ GUIA DE CABO HORIZONTAL 1U ---------------------]
-[U10] [=================== SWITCH DE ACESSO PoE 2.5G (Ref. Fusion PoE) ====]
-[U09] [=================== PATCH PANEL 02 (CAT6A 24P - Wi-Fi/VoIP/CFTV) ===]
-[U08] [------------------ GUIA DE CABO HORIZONTAL 1U ---------------------]
-[U07] [=================== DIO (DISTRIBUIDOR INTERNO ÓPTICO - BACKBONE) ===]
-[U06] [======================== ESPAÇO VAGO / RESERVA =====================]
-[U05] [    SERVIDOR DE APLICAÇÃO 2U (LINUX / DOCKER — AIMEOS / GIS)        ] (2U)
+[U14] [-------------------- GUIA DE CABO HORIZONTAL 1U --------------------]
+[U13] [============ SWITCH CORE L2/L3 (48 Portas / Ref. S7500) ============]
+[U12] [=========== PATCH PANEL 01 (CAT6A 24P - DADOS/GIS/PROD) ============]
+[U11] [-------------------- GUIA DE CABO HORIZONTAL 1U --------------------]
+[U10] [=========== SWITCH DE ACESSO PoE 2.5G (Ref. Fusion PoE) ============]
+[U09] [=========== PATCH PANEL 02 (CAT6A 24P - Wi-Fi/VoIP/CFTV) ===========]
+[U08] [-------------------- GUIA DE CABO HORIZONTAL 1U --------------------]
+[U07] [=========== DIO (DISTRIBUIDOR INTERNO ÓPTICO - BACKBONE) ===========]
+[U06] [====================== ESPAÇO VAGO / RESERVA =======================]
+[U05] [      SERVIDOR DE APLICAÇÃO 2U (LINUX / DOCKER - AIMEOS / GIS)      ] (2U)
 [U04] [____________________________________________________________________]
-[U03] [======================== ESPAÇO VAGO / RESERVA =====================]
-[U02] [     NO-BREAK (UPS) SENOIDAL ONLINE DUPLA CONVERSÃO 3KVA            ] (2U)
+[U03] [====================== ESPAÇO VAGO / RESERVA =======================]
+[U02] [        NO-BREAK (UPS) SENOIDAL ONLINE DUPLA CONVERSÃO 3KVA         ] (2U)
 [U01] [____________________________________________________________________]
-======================================================================
-                       BASE DO RACK / RODÍZIOS
-======================================================================
-                  ::: ORGANIZADORES LATERAIS :::
-(Passam verticalmente da base ao topo nas laterais esquerda e direita)
+============================================================================
+                          BASE DO RACK / RODÍZIOS
+============================================================================
+                       ::: ORGANIZADORES LATERAIS :::
+   (Passam verticalmente da base ao topo nas laterais esquerda e direita)
 ```
 
 ### Detalhamento da Ocupação por Unidade (U)
