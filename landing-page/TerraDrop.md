@@ -69,9 +69,9 @@ Antes de adquirir os equipamentos locais ou agendar a implantação definitiva, 
 
 ### Treinamento Rápido e Primeiros Passos
 
-- [Página Oficial do Manual Executivo no Wiki da Turma](https://github.com/DCOMP-UFS/lab-redes-turma2-2026-2-catalogo/wiki/TerraDrop)
+- [Página Comercial de Apresentação do TerraDrop (com vídeo demonstrativo)](https://arthursoaresn.github.io/lab-redes-turma2-2026-2-repo-ArthurSoaresN/)
 - [Manual de Primeiros Passos e Roteiros de Vídeos de Treinamento](https://github.com/ArthurSoaresN/lab-redes-turma2-2026-2-repo-ArthurSoaresN/blob/main/landing-page/treinamento.md)
-- [Página Comercial de Apresentação do TerraDrop](index.html)
+- [Página Oficial do Manual Executivo no Wiki da Turma](https://github.com/DCOMP-UFS/lab-redes-turma2-2026-2-catalogo/wiki/TerraDrop)
 
 ---
 
