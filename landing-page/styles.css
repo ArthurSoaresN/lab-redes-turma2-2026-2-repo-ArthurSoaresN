@@ -522,6 +522,20 @@ tbody tr:last-child td {
   word-break: break-all;
 }
 
+.demo-credentials a,
+.demo-credentials a code {
+  color: #7ee2c6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-credentials a:hover,
+.demo-credentials a:hover code {
+  color: #ffffff;
+}
+
 .demo-note {
   font-size: 0.85rem;
   opacity: 0.85;
