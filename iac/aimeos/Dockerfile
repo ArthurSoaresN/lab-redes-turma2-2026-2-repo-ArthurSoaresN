@@ -49,15 +49,25 @@ COPY php.ini /usr/local/etc/php/conf.d/99-terradrop.ini
 WORKDIR /var/www/html
 
 # Instala a distribuição standalone oficial do Aimeos (sem scripts interativos no build)
+# Fixa aimeos/aimeos-base 2026.10.2 para compatibilidade com aimeos/aimeos-core 2026.10.5
 RUN composer create-project --no-interaction --no-scripts --prefer-dist aimeos/aimeos /var/www/html \
+    && composer require --no-interaction --no-scripts aimeos/aimeos-base:2026.10.2 \
     && composer dump-autoload --optimize --no-scripts \
     && cp -n .env.example .env \
     && php artisan package:discover --ansi \
     && php artisan vendor:publish --tag=laravel-assets --ansi --force \
     && php artisan vendor:publish --tag=public --ansi --force \
     && rm -f /var/www/html/.env \
-    && mkdir -p public/aimeos storage/secure storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && sed -i "s/'locale' => 'en'/'locale' => env('APP_LOCALE', 'pt')/" config/app.php \
+    && mkdir -p resources/views/vendor/shop public/aimeos storage/secure storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache public/aimeos
+
+# Personalização visual e catálogo inicial TerraDrop (white-label)
+COPY views/base.blade.php /var/www/html/resources/views/vendor/shop/base.blade.php
+COPY views/auth/application-logo.blade.php /var/www/html/resources/views/components/application-logo.blade.php
+COPY views/auth/guest.blade.php /var/www/html/resources/views/layouts/guest.blade.php
+COPY views/auth/login.blade.php /var/www/html/resources/views/auth/login.blade.php
+COPY setup-terradrop.php /var/www/html/setup-terradrop.php
 
 # Script de inicialização idempotente (remove CRLF caso clonado em Windows)
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh

@@ -55,9 +55,9 @@ Para que nossa equipe instale o **TerraDrop** localmente e o portal opere com fl
 
 Antes de adquirir os equipamentos locais ou agendar a implantação definitiva, a coordenação pode experimentar todas as funcionalidades do **TerraDrop** em nosso ambiente de demonstração hospedado em nuvem:
 
-- **Link de Acesso (Nuvem):** `[https://inserir-link-da-demo-na-nuvem]` *(endereço atualizado conforme sessão ativa do ambiente de demonstração)*
-- **Usuário (Avaliação):** `laboratorio@terradrop.local` *(ou credencial fornecida pelo consultor técnico)*
-- **Senha:** `[fornecida pelo consultor técnico no momento da avaliação]`
+- **Link de Acesso (Nuvem):** [https://184.193.127.11](https://184.193.127.11)
+- **Usuário (Avaliação):** `laboratorio@terradrop.local`
+- **Senha:** `J7i78R67t` *(credencial configurada para testes no painel de demonstração)*
 
 ### Roteiro de Avaliação Rápida (3 minutos)
 

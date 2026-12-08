@@ -7,6 +7,7 @@ Repositório oficial (**única fonte da verdade**) da entrega prática do Projet
 - **Software Livre Obrigatório:** [Aimeos](https://github.com/aimeos/aimeos) (PHP 8.3 / Laravel + MariaDB 10.11 + Redis 7 + Nginx + Caddy)
 - **Marca Comercial da Solução (Manual Executivo / Wiki):** **[`TerraDrop`](https://github.com/DCOMP-UFS/lab-redes-turma2-2026-2-catalogo/wiki/TerraDrop)** — *Portal Oficial de Acervo Digital e Solicitação de Materiais Cartográficos e Táteis*
 - **Landing Page Publicada (GitHub Pages):** [https://arthursoaresn.github.io/lab-redes-turma2-2026-2-repo-ArthurSoaresN/](https://arthursoaresn.github.io/lab-redes-turma2-2026-2-repo-ArthurSoaresN/)
+- **Demonstração Ativa na AWS EC2 (HTTPS):** [https://184.193.127.11](https://184.193.127.11) *(Elastic IP fixo — credenciais de teste em [`docs/06-validacao-aws.md`](docs/06-validacao-aws.md))*
 - **Escopo Físico:** 1 prédio (bloco departamental), 1 andar, 1 sala principal · **24 pontos Cat6A UTP** (20 dados, 1 voz, 2 CFTV, 1 Wi-Fi) + **Backbone em Fibra Óptica** + **Eletrocalhas/canaletas aparentes**
 
 ---
@@ -81,12 +82,20 @@ flowchart LR
 │       ├── compose.yaml
 │       ├── entrypoint.sh
 │       ├── nginx.conf
-│       └── php.ini
+│       ├── php.ini
+│       ├── setup-terradrop.php
+│       └── views/
+│           ├── base.blade.php
+│           └── auth/
+│               ├── application-logo.blade.php
+│               ├── guest.blade.php
+│               └── login.blade.php
 └── landing-page/
     ├── TerraDrop.md
     ├── index.html
     ├── styles.css
-    └── treinamento.md
+    ├── treinamento.md
+    └── video.mp4
 ```
 
 ---

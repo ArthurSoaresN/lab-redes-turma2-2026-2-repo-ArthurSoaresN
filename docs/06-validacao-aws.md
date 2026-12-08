@@ -8,12 +8,12 @@ Este documento registra o protocolo de validação técnica e funcional da impla
 
 ## 1. Ficha Técnica do Ambiente de Homologação
 
-- **Data da Validação:** `[PREENCHER DATA — ex.: XX/12/2026]`
+- **Data da Validação:** `08/12/2026`
 - **Responsável Técnico:** Arthur Soares Santana
 - **Ambiente:** AWS Academy Learner Lab (`us-east-1`)
-- **Instância EC2:** `terradrop-aimeos-demo` — `t3.medium` (2 vCPUs, 4 GiB RAM), Ubuntu Server 24.04 LTS (`x86_64`), EBS `gp3` de 40 GiB
-- **Software Livre Implantado:** Aimeos (Laravel / PHP 8.3-FPM) + Nginx 1.27 + MariaDB 10.11 + Redis 7 + Caddy 2 (HTTPS)
-- **URL da Demonstração:** `[https://SEU_IP_OU_DOMINIO]`
+- **Instância EC2:** `terradrop-aimeos` (`i-0c76e198d2d650e90`) — `t3.medium` (2 vCPUs, 4 GiB RAM), Ubuntu Server 24.04.5 LTS (`x86_64`), EBS `gp3` de 40 GiB, Elastic IP `184.193.127.11`
+- **Software Livre Implantado:** Aimeos (`2026.10` / Laravel / PHP 8.3-FPM) + Nginx 1.27 + MariaDB 10.11 + Redis 7 + Caddy 2 (HTTPS)
+- **URL da Demonstração:** `https://184.193.127.11`
 
 ---
 
@@ -23,38 +23,45 @@ Execute cada teste abaixo e registre o resultado obtido (substituindo `Pendente`
 
 | # | Verificação | Comando / Procedimento de Teste | Critério Esperado | Status |
 | :-: | --- | --- | --- | :---: |
-| **01** | **Validação da Stack IaC** | `sudo docker compose config --quiet` | Sintaxe válida sem erros ou variáveis ausentes | `[Pendente / Aprovado]` |
-| **02** | **Saúde dos Contêineres** | `sudo docker compose ps -a` | `db`, `redis`, `app`, `web` e `scheduler` no estado `healthy` / `running` | `[Pendente / Aprovado]` |
-| **03** | **Isolamento de Rede Interna** | `sudo ss -tulpn` na EC2 e inspeção do Security Group | Portas `3306` (MariaDB), `6379` (Redis) e `9000` (PHP-FPM) sem exposição pública | `[Pendente / Aprovado]` |
-| **04** | **Healthcheck HTTP Interno** | `curl -fsSI http://127.0.0.1:8080/healthz` | Retorno `HTTP/1.1 200 OK` pelo Nginx | `[Pendente / Aprovado]` |
-| **05** | **Certificado HTTPS (Caddy)** | `curl -fsSI https://SEU_IP_OU_DOMINIO` | Certificado TLS válido emitido automaticamente pelo Caddy / Let's Encrypt | `[Pendente / Aprovado]` |
-| **06** | **Painel Administrativo (`/admin`)** | Login com conta criada via `php artisan aimeos:account --super` | Acesso ao painel JQAdm e exibição de Produtos, Categorias e Pedidos | `[Pendente / Aprovado]` |
-| **07** | **Fluxo 1 — Acervo Digital (Download)** | Solicitar mapa digital cadastrado (ex.: `MAPA-ITAB-01`) e acessar área de downloads da conta | Download do arquivo GIS/PDF funcionando com controle de autenticação | `[Pendente / Aprovado]` |
-| **08** | **Fluxo 2 — Encomenda Física (Plotter / 3D / Braille)** | Finalizar solicitação de mapa tátil 3D ou impressão Plotter A0 e alterar status no `/admin` | Pedido registrado com código de acompanhamento e status atualizado pelo operador | `[Pendente / Aprovado]` |
-| **09** | **Persistência pós-reinício** | `sudo docker compose -f compose.yaml -f compose.https.yaml restart app web db` | Produtos, usuários e pedidos permanecem íntegros nos volumes Docker | `[Pendente / Aprovado]` |
-| **10** | **Backup de Dados** | Executar rotina `mariadb-dump` + `tar` da seção 7 de [`02-implantacao-aws.md`](02-implantacao-aws.md) | Arquivos `aimeos-db.sql.gz` e `aimeos-files.tar.gz` gerados e não vazios | `[Pendente / Aprovado]` |
+| **01** | **Validação da Stack IaC** | `sudo docker compose -f compose.yaml -f compose.https.yaml config --quiet` | Sintaxe válida sem erros ou variáveis ausentes | **Aprovado** |
+| **02** | **Saúde dos Contêineres** | `sudo docker compose -f compose.yaml -f compose.https.yaml ps -a` | `db`, `redis`, `app`, `web`, `scheduler` e `caddy` no estado `healthy` / `running` | **Aprovado** |
+| **03** | **Isolamento de Rede Interna** | `sudo ss -tulpn` na EC2 e inspeção do Security Group | Portas `3306` (MariaDB), `6379` (Redis) e `9000` (PHP-FPM) sem exposição pública | **Aprovado** |
+| **04** | **Healthcheck HTTP Interno** | `curl -fsSI http://127.0.0.1:8080/healthz` | Retorno `HTTP/1.1 200 OK` pelo Nginx | **Aprovado** |
+| **05** | **Certificado HTTPS (Caddy)** | `curl -fsSI https://184.193.127.11` | Certificado TLS válido emitido automaticamente pelo Caddy / Let's Encrypt; homepage `HTTP 200` e API `/shop/count?count=tree` `HTTP 200` | **Aprovado** |
+| **06** | **Painel Administrativo (`/admin`)** | Login autenticado via `/login` com `admin@terradrop.local` (`--super`) e `laboratorio@terradrop.local` (`--editor`) | Acesso ao painel `/admin/default/jqadm/search/dashboard?locale=pt` (`HTTP 200`) | **Aprovado** |
+| **07** | **Fluxo 1 — Acervo Digital (Download)** | 6 produtos digitais (`CART-DIG-001` a `006`) publicados com arquivos reais em `storage/secure/terradrop/` | Catálogo e entrega digital prontos para solicitação e download na conta | `Aprovado no catálogo (teste de checkout via navegador)` |
+| **08** | **Fluxo 2 — Encomenda Física (Plotter / 3D / Braille)** | 6 serviços físicos (`CART-FIS-001` a `006`) publicados com custos em `R$` e provedor `PostPay` | Catálogo físico pronto para pedido e atualização de status no `/admin` | `Aprovado no catálogo (teste de checkout via navegador)` |
+| **09** | **Persistência pós-reinício** | Recriação/reinício dos contêineres `app` e `scheduler` mantendo volumes `mariadb-data` | Usuários, catálogo de 12 itens e núcleos permanecem íntegros nos volumes Docker | **Aprovado** |
+| **10** | **Backup de Dados** | Execução da rotina `mariadb-dump` + `tar` da seção 7 de [`02-implantacao-aws.md`](02-implantacao-aws.md) | `aimeos-db.sql.gz` (122 KB) e `aimeos-files.tar.gz` (4,0 KB) gerados sem erro | **Aprovado** |
 
 ---
 
 ## 3. Massa de Dados Utilizada na Validação
 
-Para demonstrar os dois cenários reais do **Laboratório de Cartografia e Ensino de Geografia**, utilize os itens de referência descritos em [`demo/catalogo-terradrop-exemplo.csv`](demo/catalogo-terradrop-exemplo.csv):
+Para demonstrar os dois cenários reais do **Laboratório de Cartografia e Ensino de Geografia**, foram publicados 12 itens (6 digitais e 6 físicos) e 3 núcleos do laboratório conforme [`demo/catalogo-terradrop-exemplo.csv`](demo/catalogo-terradrop-exemplo.csv):
 
-- **Produtos Digitais (Download imediato):**
-  - `CART-DIG-001` — Carta Topográfica de Itabaiana e Campus Prof. Alberto Carvalho (GeoTIFF / PDF 300 DPI)
-  - `CART-DIG-002` — Base Cartográfica Hidrográfica e Rodoviária de Sergipe (GeoPackage / Shapefile para QGIS e ArcGIS)
-  - `CART-DIG-003` — Modelo 3D Tátil do Relevo da Serra de Itabaiana (Arquivo `.STL` pronto para fatiamento)
-- **Produtos Físicos sob Encomenda (Fila de Produção do Laboratório):**
-  - `CART-FIS-001` — Impressão de Mapa Temático em Grande Formato (Plotter A0 / A1 — Papel Couchê ou Fosco)
-  - `CART-FIS-002` — Fabricação de Mapa Tátil em Relevo (Impressora 3D — Filamento PLA com contraste tátil)
-  - `CART-FIS-003` — Impressão de Mapa Escolar com Legenda em Braille (Impressora Braille / Relevo para Educação Inclusiva)
+- **Produtos Digitais (`Acervo Digital` — `CART-DIG-001` a `CART-DIG-006`):**
+  - `CART-DIG-001` — Carta Topográfica — Campus Prof. Alberto Carvalho e Entorno (`R$ 0,00`)
+  - `CART-DIG-002` — Base Vetorial Hidrográfica e Rodoviária de Sergipe (`R$ 0,00`)
+  - `CART-DIG-003` — Modelo 3D Tátil do Relevo da Serra de Itabaiana `.STL` (`R$ 0,00`)
+  - `CART-DIG-004` — Ortomosaico Aéreo de Alta Resolução — Agreste Sergipano (`R$ 35,00`)
+  - `CART-DIG-005` — Atlas Escolar Digital de Sergipe PDF + QGIS (`R$ 15,00`)
+  - `CART-DIG-006` — Modelo Digital de Elevação (MDE) Bacia do Rio Sergipe (`R$ 25,00`)
+- **Produtos Físicos sob Encomenda (`Solicitações Físicas` — `CART-FIS-001` a `CART-FIS-006`):**
+  - `CART-FIS-001` — Impressão de Mapa Temático em Grande Formato — Plotter A0/A1 (`R$ 55,00`)
+  - `CART-FIS-002` — Fabricação de Mapa Tátil em Relevo — Impressora 3D PLA (`R$ 68,00`)
+  - `CART-FIS-003` — Mapa Escolar com Legenda em Braille e Relevo A3 (`R$ 28,00`)
+  - `CART-FIS-004` — Maquete Topográfica Modular em 3D — 4 Placas Encaixáveis (`R$ 120,00`)
+  - `CART-FIS-005` — Plotagem de Carta Geológica em Lona Vinílica A0 (`R$ 85,00`)
+  - `CART-FIS-006` — Kit Pedagógico Inclusivo — Mapa Braille A3 + Relevo 3D (`R$ 79,00`)
 
 ---
 
 ## 4. Credenciais de Avaliação e Governança
 
-- **Segurança no Repositório:** nenhuma senha real é armazenada no Git. As credenciais de demonstração para a banca avaliadora ou para a coordenação do laboratório devem ser entregues por canal privado ou configuradas diretamente via terminal na EC2.
-- **Operação no Learner Lab:** lembre-se de que o AWS Academy Learner Lab pausa instâncias ao encerrar a sessão e pode atribuir um novo IPv4 público ao religar a máquina. Caso isso ocorra, atualize `AIMEOS_HOST` e `APP_URL` no `.env` e execute:
+- **Conta de Avaliação (`--editor`):** `laboratorio@terradrop.local` / senha `J7i78R67t` (credencial pública de demonstração, alinhada à Landing Page e à Wiki).
+- **Conta Super Administrador (`--super`):** `admin@terradrop.local` (a senha administrativa **não** é armazenada no Git — permanece protegida em `~/aimeos/.admin-password` na EC2, permissão `0600`).
+- **IP Fixo (Elastic IP):** a instância utiliza o Elastic IP `184.193.127.11`, mantendo o endereço inalterado mesmo após reinícios do AWS Academy Learner Lab. Caso algum dia o Elastic IP seja trocado, atualize `AIMEOS_HOST` e `APP_URL` no `.env` e execute:
 
 ```bash
 cd ~/aimeos

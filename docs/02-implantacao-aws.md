@@ -98,7 +98,7 @@ sudo docker compose up -d --build --wait --wait-timeout 420
 sudo docker compose ps -a
 ```
 
-Na primeira execução, o script [`entrypoint.sh`](../iac/aimeos/entrypoint.sh) aguarda o MariaDB ficar saudável, executa `php artisan migrate --force`, inicializa o banco e as estruturas do Aimeos (`php artisan aimeos:setup`) e limpa o cache (`php artisan aimeos:cache`).
+Na primeira execução, o script [`entrypoint.sh`](../iac/aimeos/entrypoint.sh) aguarda o MariaDB ficar saudável, executa `php artisan migrate --force`, inicializa o banco e as estruturas do Aimeos (`php artisan aimeos:setup`) e limpa o cache (`php artisan aimeos:clear`).
 
 Verifique o status local da aplicação dentro da EC2:
 

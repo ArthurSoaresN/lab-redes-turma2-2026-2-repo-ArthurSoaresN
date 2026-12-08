@@ -43,21 +43,22 @@ if [ "${ROLE}" = "app" ]; then
     su -s /bin/sh www-data -c "php artisan migrate --force --no-interaction"
 
     if [ "${AIMEOS_DEMO:-1}" = "1" ]; then
-      echo "[entrypoint] Inicializando esquema Aimeos com catálogo demonstrativo..."
+      echo "[entrypoint] Inicializando esquema Aimeos e aplicando catalogo TerraDrop..."
       su -s /bin/sh www-data -c "php artisan aimeos:setup --option=setup/default/demo:1"
+      su -s /bin/sh www-data -c "php /var/www/html/setup-terradrop.php"
     else
       echo "[entrypoint] Inicializando esquema Aimeos limpo (produção)..."
       su -s /bin/sh www-data -c "php artisan aimeos:setup"
     fi
 
     su -s /bin/sh www-data -c "php artisan storage:link" || true
-    su -s /bin/sh www-data -c "php artisan aimeos:cache" || true
+    su -s /bin/sh www-data -c "php artisan aimeos:clear" || true
     su -s /bin/sh www-data -c "touch '${MARKER_FILE}'"
     echo "[entrypoint] Inicialização do Aimeos concluída com sucesso."
   else
     echo "[entrypoint] Ambiente já inicializado. Atualizando cache..."
     su -s /bin/sh www-data -c "php artisan config:clear" || true
-    su -s /bin/sh www-data -c "php artisan aimeos:cache" || true
+    su -s /bin/sh www-data -c "php artisan aimeos:clear" || true
   fi
 
   exec "$@"

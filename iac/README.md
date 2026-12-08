@@ -12,6 +12,8 @@ Esta pasta contém toda a automação necessária para provisionar a plataforma 
 | [`aimeos/entrypoint.sh`](aimeos/entrypoint.sh) | Inicialização idempotente: aguarda o MariaDB, executa migrações Laravel e `php artisan aimeos:setup` na primeira subida e ajusta permissões dos volumes. |
 | [`aimeos/nginx.conf`](aimeos/nginx.conf) | Configuração Nginx com suporte a uploads de até **512 MB** (mapas de alta resolução, bases GIS e arquivos `.STL`), cabeçalhos de segurança e endpoint `/healthz`. |
 | [`aimeos/php.ini`](aimeos/php.ini) | Ajustes de memória, tempo de execução, OPcache e limite de upload (`512M`) para arquivos cartográficos pesados. |
+| [`aimeos/setup-terradrop.php`](aimeos/setup-terradrop.php) | Script idempotente que aplica a identidade **TerraDrop** (`pt`/`BRL`), cria os núcleos do laboratório e cadastra os 12 itens cartográficos (6 digitais + 6 físicos). |
+| [`aimeos/views/`](aimeos/views/) | Templates Blade *white-label* do portal público (`base.blade.php`) e da tela de login (`auth/`). |
 | [`aimeos/Caddyfile`](aimeos/Caddyfile) | Proxy reverso TLS automático compatível com domínio DNS ou IPv4 público da AWS EC2. |
 | [`aimeos/.env.example`](aimeos/.env.example) | Modelo de variáveis de ambiente (nunca versione o arquivo `.env` real). |
 
@@ -65,7 +67,7 @@ docker compose ps -a
 docker compose logs -f --tail=100 app web
 
 # Limpar cache do catálogo Aimeos após alterações de configuração
-docker compose exec app php artisan aimeos:cache
+docker compose exec app php artisan aimeos:clear
 
 # Criar conta de Editor (bolsistas/técnicos do laboratório)
 docker compose exec app php artisan aimeos:account --editor laboratorio@terradrop.local

@@ -22,6 +22,7 @@ x-aimeos-env: &aimeos-env
   REDIS_HOST: redis
   REDIS_PORT: "6379"
   REDIS_PASSWORD: ${REDIS_PASSWORD:?Defina REDIS_PASSWORD no arquivo .env}
+  MAIL_MAILER: ${MAIL_MAILER:-log}
   AIMEOS_DEMO: ${AIMEOS_DEMO:-1}
   TRUSTED_PROXIES: "*"
 
