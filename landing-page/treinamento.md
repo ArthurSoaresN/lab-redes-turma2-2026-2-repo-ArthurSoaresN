@@ -24,7 +24,7 @@ Este material orienta professores, alunos, pesquisadores e a equipe de coordena�
 
 ## 2. Roteiro dos Vídeos de Treinamento Rápido (Screencasts)
 
-Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segundos cada), ideais para publicação junto à página Wiki do **TerraDrop** e treinamento de novos alunos no início de cada semestre.
+Os três roteiros abaixo foram planejados para gravações curtas (45 a 90 segundos cada), ideais para publicação junto à [página Wiki do **TerraDrop**](https://github.com/DCOMP-UFS/lab-redes-turma2-2026-2-catalogo/wiki/TerraDrop) e treinamento de novos alunos no início de cada semestre.
 
 ### Vídeo 1 · Consultar e Baixar um Mapa Digital (45–60 segundos)
 
