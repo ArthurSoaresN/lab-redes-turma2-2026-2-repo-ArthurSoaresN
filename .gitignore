@@ -1,0 +1,28 @@
+# Segredos, credenciais locais e variáveis de ambiente
+.env
+*.env
+!*.env.example
+iac/CREDENCIAIS_LOCAIS.md
+
+# Chaves privadas e certificados locais
+*.pem
+*.key
+*.crt
+
+# Backups e dumps temporários
+*.sql
+*.dump
+*.tar.gz
+backup*/
+
+# Arquivos temporários de sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Dependências locais eventuais
+vendor/
+node_modules/
